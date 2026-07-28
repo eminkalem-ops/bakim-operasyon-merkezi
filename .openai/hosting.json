@@ -1,0 +1,9 @@
+{
+  "slug": "bakim-operasyon-merkezi",
+  "title": "Bakım Operasyon Merkezi",
+  "runtime": "workers",
+  "bindings": {
+    "d1": "DB",
+    "r2": null
+  }
+}

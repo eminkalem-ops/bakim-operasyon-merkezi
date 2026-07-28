@@ -17,7 +17,7 @@ Bakım operasyonlarını tek merkezden yönetmek için hazırlanmış uçtan uca
 - Stok kartları, kritik stok seviyeleri ve iş emrine bağlı sarf kaydı
 - Otonom bakım görevleri ve vardiya bazlı takip
 - Ortalama müdahale süresi, plan uyumu ve toplam duruş raporları
-- Dosya yolu veya FTP adresi üzerinden bakım eki referansı
+- Dosya yolu veya harici depolama adresi üzerinden bakım eki referansı
 
 ## Teknoloji
 
@@ -44,17 +44,11 @@ npm run build
 npm run dev
 ```
 
-İlk veritabanı şeması ve örnek veriler `drizzle/0000_bakim.sql` dosyasındadır. Uygulamanın API katmanı veri işlemleri için `DB` adlı D1 binding'i kullanır.
+İlk veritabanı şeması `drizzle/0000_bakim.sql` dosyasındadır. Uygulamanın API katmanı veri işlemleri için `DB` adlı D1 binding'i kullanır.
 
-## Demo bakımcı PIN'leri
+## Veri güvenliği
 
-| Bakımcı | Uzmanlık | PIN |
-|---|---|---:|
-| Ahmet Yalçın | Mekanik | `2468` |
-| Selin Demir | Elektrik ve Otomasyon | `1357` |
-| Murat Acar | Mekanik ve Hidrolik | `9999` |
-
-Bu PIN'ler yalnızca demo verileri içindir. Gerçek kullanımda örnek kayıtlar kaldırılmalı ve kurumsal kimlik doğrulama uygulanmalıdır.
+Herkese açık depo yalnızca veritabanı şemasını içerir. Canlı demodaki personel, PIN özeti, iş emri, stok hareketi ve ek yolu kayıtları bilerek kaynak koddan çıkarılmıştır. Kurulumdan sonra kurumunuza ait kullanıcı ve örnek verileri kendi D1 veritabanınızda oluşturun; gerçek PIN veya erişim bilgilerini Git'e eklemeyin.
 
 ## Proje yapısı
 
@@ -63,7 +57,7 @@ Bu PIN'ler yalnızca demo verileri içindir. Gerçek kullanımda örnek kayıtla
 | `app/` | Sayfalar, stiller ve bakım API rotası |
 | `components/` | Ana bakım yönetim arayüzü |
 | `db/` | Drizzle veritabanı şeması |
-| `drizzle/` | D1/SQLite migration ve örnek veriler |
+| `drizzle/` | D1/SQLite başlangıç migration'ı |
 | `worker/` | Cloudflare Worker giriş noktası |
 | `.openai/hosting.json` | Sites yayın yapılandırması |
 
@@ -76,4 +70,4 @@ npm run build
 
 ## Not
 
-Bu depo, "Bakım Modülü Gereksinim ve Tasarım Dokümanı" doğrultusunda hazırlanmış çalışan web uygulaması sürümünü içerir.
+Bu depo, "Bakım Modülü Gereksinim ve Tasarım Dokümanı" doğrultusunda hazırlanmış web uygulaması kaynak kodunu içerir.
